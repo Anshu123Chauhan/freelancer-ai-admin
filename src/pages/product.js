@@ -43,7 +43,7 @@ const Product = () => {
   const fetchProduct = async () => {
     setloading(true);
     try {
-      const response = await axios.get(`${apiurl}/admin/product`, {
+      const response = await axios.get(`${apiurl}/admin/gigs`, {
         headers: {
           Authorization: token,
           "Content-Type": "application/json",
