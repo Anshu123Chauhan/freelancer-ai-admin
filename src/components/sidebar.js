@@ -45,10 +45,10 @@ const decodedToken = useMemo(() => {
       { title: "User", icon: <BiSolidDashboard />, location: "/userlist" },
       { title: "Category", icon: <MdOutlineCategory />, location: "/category", permission: "catgory" },
       { title: "Sub Category", icon: <BiCategoryAlt />, location: "/subcategory", permission: "subcatgory" },
-      { title: "Brand", icon: <MdOutlineCategory />, location: "/brand", permission: "brand" },
+      // { title: "Brand", icon: <MdOutlineCategory />, location: "/brand", permission: "brand" },
       // { title: "Attribute", icon: <MdOutlineCategory />, location: "/attribute", permission: "attribute" },
 
-      { title: "Product", icon: <RiServiceLine />, location: "/product" },
+      { title: "Product", icon: <RiServiceLine />, location: "/gigsServices" },
 
       // { title: "Services", icon: <RiServiceLine />, location: "/service" },
       // { title: "Filter", icon: <CiFilter />, location: "/filter", permission: "filter" },
@@ -63,7 +63,7 @@ const decodedToken = useMemo(() => {
         //     { title: "Abandoned checkouts", icon: <IoIosPeople />, location: "/orders/abandoned" },
         //   ],
         },
-        { title: "settings", icon: <IoSettingsOutline />, location: "/settings", permission: "settings" },
+        // { title: "settings", icon: <IoSettingsOutline />, location: "/settings", permission: "settings" },
       // { title: "Price Code", icon: <LiaRupeeSignSolid />, location: "/pricemapping", permission: "customers" },
       // { title: "Image Mapping", icon: <GoImage />, location: "/imagemapping", permission: "customers" },
       // { title: "Video Mapping", icon: <IoVideocamSharp />, location: "/videomapping", permission: "customers" },

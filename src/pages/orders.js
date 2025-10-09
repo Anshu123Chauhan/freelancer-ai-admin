@@ -9,7 +9,6 @@ import { DynamicLoader } from "../components/loader";
 import { getCookie } from "../config/webStorage";
 import Swal from "sweetalert2";
 import { usePermission } from "../components/getPermission";
-import ActionButton from "../components/actionBtn";
 import { CiEdit } from "react-icons/ci";
 import { AiOutlineEye } from "react-icons/ai";
 import { MdDeleteForever } from "react-icons/md";
@@ -127,7 +126,7 @@ const Orders = () => {
               rightSide={
                 <div className="flex gap-3 w-[450px]">
                   <Input.search
-                    placeholder="Search by order, product, or shipping"
+                    placeholder="Search by order number, product or shipping"
                     value={searchInput}
                     onChange={(e) => handleSearch(e.target.value)}
                   />
@@ -141,11 +140,10 @@ const Orders = () => {
                   <tr>
                     {[
                       "SN.",
-                      "Order Id",
-                      "Total Itmes",
+                      "Order Number",
+                      "Total Items",
                       "Payment Method",
-                      "Payment Status",
-                      "Total Rs",
+                      "Total (₹)",
                       "Created At",
                       "Action",
                     ].map((header, index) => (
@@ -174,53 +172,53 @@ const Orders = () => {
                       className="border-t hover:bg-gray-50 transition-all duration-300"
                     >
                       <td className="px-4 py-3">{index + 1}</td>
-
-                      {/* Full Order ID */}
-
-                      <td className="px-4 py-3 truncate">{order.orderId}</td>
-
-                      {/* Products */}
-                      <td className="px-4 py-3">{order.totalItems}</td>
+                      <td className="px-4 py-3 truncate max-w-[180px]">
+                        {order.orderNumber}
+                      </td>
+                      <td className="px-4 py-3">{order.items?.length || 0}</td>
                       <td className="px-4 py-3">{order.paymentMethod}</td>
-                      <td className="px-4 py-3">₹{order.paymentStatus}</td>
                       <td className="px-4 py-3 font-semibold">
                         ₹{order.total}
                       </td>
-
                       <td className="px-4 py-3">
                         <div className="flex flex-col">
                           <span className="font-medium">
-                            {new Date(order.date).toLocaleDateString("en-IN", {
-                              day: "2-digit",
-                              month: "short",
-                              year: "numeric",
-                            })}
+                            {new Date(order.createdAt).toLocaleDateString(
+                              "en-IN",
+                              {
+                                day: "2-digit",
+                                month: "short",
+                                year: "numeric",
+                              }
+                            )}
                           </span>
                           <span className="text-gray-500 text-xs">
-                            {new Date(order.date).toLocaleTimeString("en-IN", {
-                              hour: "2-digit",
-                              minute: "2-digit",
-                              hour12: true,
-                            })}
+                            {new Date(order.createdAt).toLocaleTimeString(
+                              "en-IN",
+                              {
+                                hour: "2-digit",
+                                minute: "2-digit",
+                                hour12: true,
+                              }
+                            )}
                           </span>
                         </div>
                       </td>
-
                       <td className="px-4 py-3">
                         <div className="flex gap-2">
                           <AiOutlineEye
-                            className="rounded-md text-blue-400 cursor-pointer hover:bg-blue-400 hover:text-white bg-blue-50 border border-blue-200 text-2xl p-1"
+                            className="rounded-md text-blue-400 cursor-pointer hover:bg-blue-400 hover:text-white bg-blue-50 border border-blue-200 text-2xl p-1 transition"
                             onClick={() =>
-                              navigate(`/order-details/${order.orderId}`)
+                              navigate(`/order-details/${order._id}`)
                             }
                           />
                           <CiEdit
-                            className="rounded-md text-green-400 cursor-pointer hover:bg-green-400 hover:text-white bg-green-50 border border-green-200 text-2xl p-1"
-                            //   onClick={onEdit}
+                            className="rounded-md text-green-400 cursor-pointer hover:bg-green-400 hover:text-white bg-green-50 border border-green-200 text-2xl p-1 transition"
+                            onClick={() => navigate(`/order-edit/${order._id}`)}
                           />
                           <MdDeleteForever
-                            className="rounded-md text-red-400 cursor-pointer hover:bg-red-400 hover:text-white bg-red-50 border border-red-200 text-2xl p-1"
-                            //   onClick={onDelete}
+                            className="rounded-md text-red-400 cursor-pointer hover:bg-red-400 hover:text-white bg-red-50 border border-red-200 text-2xl p-1 transition"
+                            onClick={() => deleteOrder(order._id)}
                           />
                         </div>
                       </td>
