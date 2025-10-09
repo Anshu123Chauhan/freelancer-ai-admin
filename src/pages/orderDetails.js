@@ -212,7 +212,6 @@ const OrderDetails = () => {
               <h2 className="text-lg font-semibold mb-2 flex items-center gap-2">
                 <FaCreditCard className="text-orange-500" /> Payment
               </h2>
-              <p className="text-gray-800 font-medium">{order.paymentStatus}</p>
               <p className="text-sm text-gray-500">{order.paymentMethod}</p>
               <p className="text-gray-800 font-semibold mt-2">
                 Total: ₹{order.total}

@@ -8,7 +8,7 @@ import { FloatingInput } from "../components/floatingInput";
 import BackHeader from "../components/backHeader";
 import { useNavigate } from "react-router-dom";
 
-const AddProduct = () => {
+const AddGigsService = () => {
   const navigate = useNavigate();
   const token = getCookie("zrotoken");
 
@@ -30,6 +30,7 @@ const AddProduct = () => {
       price: "",
       details: "",
       deliveryTime: "",
+      revisionTime: "",
     },
     {
       checked: false,
@@ -37,6 +38,7 @@ const AddProduct = () => {
       price: "",
       details: "",
       deliveryTime: "",
+      revisionTime:""
     },
     {
       checked: false,
@@ -44,6 +46,7 @@ const AddProduct = () => {
       price: "",
       details: "",
       deliveryTime: "",
+      revisionTime:""
     },
   ]);
 
@@ -104,6 +107,8 @@ const AddProduct = () => {
           newErrors[`packageDetails${idx}`] = "Details are required";
         if (!pkg.deliveryTime)
           newErrors[`packageDelivery${idx}`] = "Delivery Time is required";
+        if (!pkg.revisionTime)
+          newErrors[`packageDelivery${idx}`] = "Revision Time Time is required";
       }
     });
 
@@ -236,6 +241,7 @@ const AddProduct = () => {
         price: Number(pkg.price),
         details: pkg.details,
         deliveryTime: pkg.deliveryTime,
+        revisionTime: pkg.revisionTime,
       })),
       isHourly: formData.isHourly,
       hourlyRate: formData.isHourly ? formData.hourlyRate : null,
@@ -249,11 +255,11 @@ const AddProduct = () => {
       await axios.post(`${apiurl}/admin/gigs`, payload, {
         headers: { Authorization: token, "Content-Type": "application/json" },
       });
-      toast.success("Product created successfully!");
-      navigate("/product");
+      toast.success("Gigs Service created successfully!");
+      navigate("/gigsServices");
     } catch (error) {
-      console.error("Error creating product:", error);
-      toast.error("Failed to create product");
+      console.error("Error creating gigsService:", error);
+      toast.error("Failed to create Gigs Service");
     } finally {
       setLoading(false);
     }
@@ -262,10 +268,10 @@ const AddProduct = () => {
   return (
     <Layout>
       <div className="min-h-screen bg-gray-50 py-6 px-4">
-        <BackHeader backButton={true} link="/product" title="Back" />
+        <BackHeader backButton={true} link="/gigsService" title="Back" />
         <div className="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-xl space-y-6">
           <h2 className="text-2xl font-bold text-center text-blue-600">
-            Create New Product
+            Create New Gigs Service
           </h2>
 
           {/* Title + Category */}
@@ -368,10 +374,10 @@ const AddProduct = () => {
           <div className="grid md:grid-cols-2 sm:grid-cols-1 gap-6">
             <div className="w-full">
               <label className="block mb-2 font-medium">
-                Product Images <span className="text-red-500 ml-1">*</span>
+                Gigs Service Images <span className="text-red-500 ml-1">*</span>
               </label>
               <FloatingInput
-                label="Upload Product Images"
+                label="Upload Gigs Service Images"
                 type="file"
                 name="images"
                 multiple
@@ -459,6 +465,15 @@ const AddProduct = () => {
                     error={errors[`packageDelivery${idx}`]}
                     required={pkg.checked}
                   />
+                  <FloatingInput
+                    label="Revision Time"
+                    type="text"
+                    value={pkg.revisionTime}
+                    onChange={(e) =>
+                      handlePackageChange(idx, "revisionTime", e.target.value)
+                    }
+                    required
+                  />
                 </div>
               ))}
             </div>
@@ -471,7 +486,7 @@ const AddProduct = () => {
             onClick={handleSubmit}
             className="w-full bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition"
           >
-            {loading ? "Adding..." : "Add Product"}
+            {loading ? "Adding..." : "Add Gigs Service"}
           </button>
         </div>
       </div>
@@ -479,4 +494,4 @@ const AddProduct = () => {
   );
 };
 
-export default AddProduct;
+export default AddGigsService;

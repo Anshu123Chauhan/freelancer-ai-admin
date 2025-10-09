@@ -78,9 +78,8 @@ import Editbrand from "../pages/editbrand.js"
 import Role from "../pages/role.js";
 import EditUser from "../pages/editUser.js";
 import EditSeller from "../pages/editSeller.js";
-import AddProduct from "../pages/addProduct.js";
-import Product from "../pages/product.js"
-import EditProduct from "../pages/editProduct.js";
+import AddProduct from "../pages/addGigsService.js";
+import EditProduct from "../pages/EditGigsServices.js";
 import EditRole from "../pages/editRole.js"
 import AddAttribute from "../pages/addAttribute.js";
 import Attribute from "../pages/attribute.js";
@@ -88,11 +87,15 @@ import EditAttribute from "../pages/editAttribute.js";
 import Customer from "../pages/customer.js"
 import CustomerDetails from "../pages/customerDetails.js";
 import Settings from "../pages/settings.js";
-import ProductDetails from "../pages/productDetails.js";
+import ProductDetails from "../pages/gigsServiceDetails.js";
 import SellerDetails from "../pages/sellerDetails.js";
 import EditProfile from "../pages/editProfile.js";
 import Orders from "../pages/orders.js";
 import OrderDetails from "../pages/orderDetails.js";
+import GigsServices from "../pages/gigsServices.js";
+import GigsServiceDetails from "../pages/gigsServiceDetails.js";
+import AddGigsService from "../pages/addGigsService.js";
+import EditGigsServices from "../pages/EditGigsServices.js";
 
 const Router = () => {
   const { userData, currentLocation, token } = useUser();
@@ -453,19 +456,19 @@ const Router = () => {
       <Route path="/addUser" element={<PrivateRoute element={<AddUser />} />} />
       <Route path="/editUser/:id" element={<PrivateRoute element={<EditUser />} />} />
       <Route path="/editSeller/:id" element={<PrivateRoute element={<EditSeller />} />} />
-      <Route path="/addProduct" element={<PrivateRoute element={<AddProduct />} />} />
-      <Route path="/product" element={<PrivateRoute element={<Product />} />} />
+      <Route path="/addGigsService" element={<PrivateRoute element={<AddGigsService />} />} />
+      <Route path="/gigsServices" element={<PrivateRoute element={<GigsServices />} />} />
       <Route path="/orders" element={<PrivateRoute element={<Orders />} />} />
       <Route path="/order-details/:id" element={<PrivateRoute element={<OrderDetails />} />} />
       <Route path="/updateProfile" element={<PrivateRoute element={<EditProfile />} />} />
-      <Route path="/editProduct/:id" element={<PrivateRoute element={<EditProduct />} />} />
+      <Route path="/editgigs-Service/:id" element={<PrivateRoute element={<EditGigsServices />} />} />
       <Route path="/editRole/:id" element={<PrivateRoute element={<EditRole />} />} />
       <Route path="/addAttribute" element={<PrivateRoute element={<AddAttribute />} />} />
       <Route path="/editAttribute/:id" element={<PrivateRoute element={<EditAttribute />} />} />
       <Route path="/attribute" element={<PrivateRoute element={<Attribute />} />} />
       <Route path="/customer" element={<PrivateRoute element={<Customer />} />} />
       <Route path="/customers/:id" element={<PrivateRoute element={<CustomerDetails />} />} />
-      <Route path="/products/:id" element={<PrivateRoute element={<ProductDetails />} />} />
+      <Route path="/gigsService-details/:id" element={<PrivateRoute element={<GigsServiceDetails />} />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
