@@ -36,7 +36,7 @@ const Orders = () => {
       });
 
       if (response.status === 200 && response.data?.success) {
-        const data = response.data.orders || [];
+        const data = response.data?.orders || [];
         setOrders(data);
         setAllOrders(data);
       }
@@ -78,7 +78,7 @@ const Orders = () => {
     }
   };
 
-  // ✅ Search by Order Number, Product Names, Shipping Address
+  // ✅ Search by Gig Title, Customer Name/Email, Payment Method
   const handleSearch = (value) => {
     const trimmed = value.trim().toLowerCase();
     setSearchInput(trimmed);
@@ -89,24 +89,17 @@ const Orders = () => {
     }
 
     const filtered = allOrders.filter((order) => {
-      const orderNumberMatch = order.orderNumber
-        ?.toLowerCase()
-        .includes(trimmed);
+      const gigTitle = order.gigId?.title?.toLowerCase() || "";
+      const customerName = order.customerId?.name?.toLowerCase() || "";
+      const customerEmail = order.customerId?.email?.toLowerCase() || "";
+      const paymentMethod = order.paymentMethod?.toLowerCase() || "";
 
-      const productMatch = order.items?.some((item) =>
-        item.name?.toLowerCase().includes(trimmed)
+      return (
+        gigTitle.includes(trimmed) ||
+        customerName.includes(trimmed) ||
+        customerEmail.includes(trimmed) ||
+        paymentMethod.includes(trimmed)
       );
-
-      const shipping = order.shippingAddress || {};
-      const shippingString = `${shipping.recipientName || ""} ${
-        shipping.phone || ""
-      } ${shipping.street || ""} ${shipping.city || ""} ${
-        shipping.state || ""
-      } ${shipping.pincode || ""}`.toLowerCase();
-
-      const shippingMatch = shippingString.includes(trimmed);
-
-      return orderNumberMatch || productMatch || shippingMatch;
     });
 
     setOrders(filtered);
@@ -126,7 +119,7 @@ const Orders = () => {
               rightSide={
                 <div className="flex gap-3 w-[450px]">
                   <Input.search
-                    placeholder="Search by order number, product or shipping"
+                    placeholder="Search by gig title, customer or payment method"
                     value={searchInput}
                     onChange={(e) => handleSearch(e.target.value)}
                   />
@@ -140,10 +133,12 @@ const Orders = () => {
                   <tr>
                     {[
                       "SN.",
-                      "Order Number",
-                      "Total Items",
+                      "Gig Title",
+                      "Customer",
+                      "Hourly Rate",
+                      "Total Hours",
+                      "Total Price (₹)",
                       "Payment Method",
-                      "Total (₹)",
                       "Created At",
                       "Action",
                     ].map((header, index) => (
@@ -158,7 +153,7 @@ const Orders = () => {
                   {orders.length === 0 && (
                     <tr>
                       <td
-                        colSpan="13"
+                        colSpan="10"
                         className="text-center py-6 text-gray-400 text-base"
                       >
                         No orders found
@@ -172,14 +167,27 @@ const Orders = () => {
                       className="border-t hover:bg-gray-50 transition-all duration-300"
                     >
                       <td className="px-4 py-3">{index + 1}</td>
-                      <td className="px-4 py-3 truncate max-w-[180px]">
-                        {order.orderNumber}
+                      <td className="px-4 py-3 truncate max-w-[200px]">
+                        {order.gigId?.title || "-"}
                       </td>
-                      <td className="px-4 py-3">{order.items?.length || 0}</td>
-                      <td className="px-4 py-3">{order.paymentMethod}</td>
+                      <td className="px-4 py-3">
+                        <div className="flex flex-col">
+                          <span className="font-medium">
+                            {order.customerId?.name || "-"}
+                          </span>
+                          <span className="text-xs text-gray-500">
+                            {order.customerId?.email || "-"}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3">
+                        ₹{order.hourlyRate ?? 0}
+                      </td>
+                      <td className="px-4 py-3">{order.totalHours ?? 0}</td>
                       <td className="px-4 py-3 font-semibold">
-                        ₹{order.total}
+                        ₹{order.totalPrice ?? 0}
                       </td>
+                      <td className="px-4 py-3">{order.paymentMethod}</td>
                       <td className="px-4 py-3">
                         <div className="flex flex-col">
                           <span className="font-medium">
@@ -214,7 +222,7 @@ const Orders = () => {
                           />
                           <CiEdit
                             className="rounded-md text-green-400 cursor-pointer hover:bg-green-400 hover:text-white bg-green-50 border border-green-200 text-2xl p-1 transition"
-                            onClick={() => navigate(`/order-edit/${order._id}`)}
+                            onClick={() => navigate(`/editorder/${order._id}`)}
                           />
                           <MdDeleteForever
                             className="rounded-md text-red-400 cursor-pointer hover:bg-red-400 hover:text-white bg-red-50 border border-red-200 text-2xl p-1 transition"
