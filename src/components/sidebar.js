@@ -42,7 +42,7 @@ const decodedToken = useMemo(() => {
     superadmin: [
       { title: "Dashboard", icon: <BiSolidDashboard />, location: "/dashboard", permission: "dashboard" },
       { title: "Seller", icon: <BiSolidDashboard />, location: "/sellerList", permission: "sellerList" },
-      { title: "User", icon: <BiSolidDashboard />, location: "/userlist" },
+      { title: "Staff", icon: <BiSolidDashboard />, location: "/userlist" },
       { title: "Category", icon: <MdOutlineCategory />, location: "/category", permission: "catgory" },
       { title: "Sub Category", icon: <BiCategoryAlt />, location: "/subcategory", permission: "subcatgory" },
       // { title: "Brand", icon: <MdOutlineCategory />, location: "/brand", permission: "brand" },

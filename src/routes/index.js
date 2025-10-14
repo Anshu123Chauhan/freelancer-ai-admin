@@ -96,6 +96,7 @@ import GigsServices from "../pages/gigsServices.js";
 import GigsServiceDetails from "../pages/gigsServiceDetails.js";
 import AddGigsService from "../pages/addGigsService.js";
 import EditGigsServices from "../pages/EditGigsServices.js";
+import EditOrder from "../pages/editOrder.js";
 
 const Router = () => {
   const { userData, currentLocation, token } = useUser();
@@ -459,6 +460,7 @@ const Router = () => {
       <Route path="/addGigsService" element={<PrivateRoute element={<AddGigsService />} />} />
       <Route path="/gigsServices" element={<PrivateRoute element={<GigsServices />} />} />
       <Route path="/orders" element={<PrivateRoute element={<Orders />} />} />
+      <Route path="/editorder/:id" element={<PrivateRoute element={<EditOrder />} />} />
       <Route path="/order-details/:id" element={<PrivateRoute element={<OrderDetails />} />} />
       <Route path="/updateProfile" element={<PrivateRoute element={<EditProfile />} />} />
       <Route path="/editgigs-Service/:id" element={<PrivateRoute element={<EditGigsServices />} />} />
